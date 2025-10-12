@@ -145,6 +145,10 @@
                             <td></td>
                         </tr>
                     </table>
+                    <div class="button-container">
+                        <button id="generate-file-btn" class="btn-generate">Generate File</button>
+                        <button id="reset-btn" class="btn-reset">Reset</button>
+                    </div>
                 </div>
                 <div class="col-40"></div>
             </div>

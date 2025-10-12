@@ -16,6 +16,8 @@ class MatrixEditor {
     init() {
         this.matrixTable = document.querySelector('.matrix8');
         this.resultDiv = document.getElementById('result_code');
+        this.generateBtn = document.getElementById('generate-file-btn');
+        this.resetBtn = document.getElementById('reset-btn');
         
         if (!this.matrixTable) {
             console.error('Matrix table not found');
@@ -23,6 +25,7 @@ class MatrixEditor {
         }
 
         this.attachEventListeners();
+        this.attachButtonListeners();
         this.displayMatrix();
     }
 
@@ -42,6 +45,23 @@ class MatrixEditor {
     }
 
     /**
+     * Attach button event listeners
+     */
+    attachButtonListeners() {
+        if (this.generateBtn) {
+            this.generateBtn.addEventListener('click', () => {
+                this.saveToServer();
+            });
+        }
+
+        if (this.resetBtn) {
+            this.resetBtn.addEventListener('click', () => {
+                this.reset();
+            });
+        }
+    }
+
+    /**
      * Toggle a cell's state (0 <-> 1)
      */
     toggleCell(row, col, cellElement) {
@@ -55,8 +75,7 @@ class MatrixEditor {
             cellElement.classList.remove('active');
         }
 
-        // Send to server and display result
-        this.saveToServer();
+        // Display result (but don't save to server yet)
         this.displayMatrix();
     }
 
@@ -79,6 +98,8 @@ class MatrixEditor {
      */
     async saveToServer() {
         try {
+            this.showStatus('Generating file...', 'info');
+            
             const response = await fetch('api.php', {
                 method: 'POST',
                 headers: {
@@ -93,13 +114,42 @@ class MatrixEditor {
             const result = await response.json();
             
             if (result.success) {
-                console.log('Matrix saved successfully');
+                console.log('Matrix saved successfully to:', result.data.filepath);
+                this.showStatus('File generated successfully!', 'success');
             } else {
                 console.error('Error saving matrix:', result.message);
+                this.showStatus('Error: ' + result.message, 'error');
             }
         } catch (error) {
             console.error('Network error:', error);
+            this.showStatus('Network error: Could not save file', 'error');
         }
+    }
+
+    /**
+     * Show status message to user
+     */
+    showStatus(message, type = 'info') {
+        // Create or get status element
+        let statusEl = document.getElementById('status-message');
+        if (!statusEl) {
+            statusEl = document.createElement('div');
+            statusEl.id = 'status-message';
+            statusEl.className = 'status-message';
+            const buttonContainer = document.querySelector('.button-container');
+            if (buttonContainer) {
+                buttonContainer.appendChild(statusEl);
+            }
+        }
+
+        statusEl.textContent = message;
+        statusEl.className = 'status-message status-' + type;
+        statusEl.style.display = 'block';
+
+        // Auto-hide after 3 seconds
+        setTimeout(() => {
+            statusEl.style.display = 'none';
+        }, 3000);
     }
 
     /**
@@ -112,8 +162,8 @@ class MatrixEditor {
         const cells = this.matrixTable.querySelectorAll('td');
         cells.forEach(cell => cell.classList.remove('active'));
         
-        this.saveToServer();
         this.displayMatrix();
+        this.showStatus('Matrix reset', 'info');
     }
 }
 
