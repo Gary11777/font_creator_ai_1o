@@ -120,9 +120,6 @@ a.logo {
     background-color: #87cefa;
     border: 1px solid #f0ffff;
 }
-.second_row div {
-
-}
 #left_menu {
     width: 130px;
     border: 0;
@@ -140,13 +137,21 @@ a.logo {
     border-spacing: 0;
     background-color: #ffffff;
     margin: 7px auto;
-
+    cursor: pointer;
 }
 .matrix8 td {
     width: 22px;
     height: 22px;
     border-top: 1px solid gray;
     border-left: 1px solid gray;
+    background-color: #ffffff;
+    transition: background-color 0.2s ease;
+}
+.matrix8 td:hover {
+    background-color: #e0e0e0;
+}
+.matrix8 td.active {
+    background-color: #000000;
 }
 .matrix8 td:last-child {
     border-right: 1px solid gray;
@@ -164,7 +169,14 @@ a.logo {
 #result_code {
     background-color: #ffffff;
     width: 80%;
-    height: 100px;
+    min-height: 100px;
     margin: 7px auto;
+    padding: 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: pre;
+    border: 1px solid #ccc;
+    border-radius: 4px;
 }
 /* End - target PC */

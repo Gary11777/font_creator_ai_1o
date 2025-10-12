@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="css/style.css" />
-    <script type="javascript" src="js/matrix.js"></script>
+    <script type="text/javascript" src="js/matrix.js"></script>
     <!-- <link rel="shortcut icon" href="pic/favicon.ico" /> -->
     <title>Font Creator v.1</title>
 </head>
