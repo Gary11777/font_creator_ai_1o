@@ -1,0 +1,24 @@
+# Output files
+output/*.txt
+output/*.dat
+
+# Keep the directory but ignore contents
+!output/.gitkeep
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# PHP
+composer.phar
+vendor/
+
+# Logs
+*.log
