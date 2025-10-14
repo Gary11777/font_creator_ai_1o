@@ -9,6 +9,7 @@ class Template
     private $labels = array();
     private $menu_points = array();
     private $menu_template;
+    private ?ConfigLoader $config_loader = null;
 
     public function setMainTemplate(string
                                     $main_template_filename):
@@ -46,6 +47,72 @@ class Template
         $this->menu_points = $menu_points;
     }
 
+    /**
+     * Set the ConfigLoader instance for auto-loading JSON configs
+     * 
+     * @param ConfigLoader $config_loader
+     */
+    public function setConfigLoader(ConfigLoader $config_loader): void
+    {
+        $this->config_loader = $config_loader;
+    }
+
+    /**
+     * Auto-load placeholders from JSON file
+     * 
+     * @param string $config_name JSON config file name (default: 'placeholders')
+     * @throws Exception If ConfigLoader not set
+     */
+    public function loadPlaceholders(string $config_name = 'placeholders'): void
+    {
+        if ($this->config_loader === null) {
+            throw new Exception('ConfigLoader not set. Call setConfigLoader() first.');
+        }
+
+        $this->placeholders = $this->config_loader->load($config_name);
+    }
+
+    /**
+     * Auto-load labels from JSON file
+     * 
+     * @param string $config_name JSON config file name (default: 'labels')
+     * @throws Exception If ConfigLoader not set
+     */
+    public function loadLabels(string $config_name = 'labels'): void
+    {
+        if ($this->config_loader === null) {
+            throw new Exception('ConfigLoader not set. Call setConfigLoader() first.');
+        }
+
+        $this->labels = $this->config_loader->load($config_name);
+    }
+
+    /**
+     * Auto-load menu points from JSON file
+     * 
+     * @param string $config_name JSON config file name (default: 'menu_points')
+     * @throws Exception If ConfigLoader not set
+     */
+    public function loadMenuPoints(string $config_name = 'menu_points'): void
+    {
+        if ($this->config_loader === null) {
+            throw new Exception('ConfigLoader not set. Call setConfigLoader() first.');
+        }
+
+        $this->menu_points = $this->config_loader->load($config_name);
+    }
+
+    /**
+     * Auto-load all configs (placeholders, labels, menu_points)
+     * Convenience method to load all standard configs at once
+     */
+    public function loadAllConfigs(): void
+    {
+        $this->loadPlaceholders();
+        $this->loadLabels();
+        $this->loadMenuPoints();
+    }
+
     private function processDV(array $dv): string
     {
         $placeholder_name = $dv[1];
@@ -81,8 +148,8 @@ class Template
             }
             return $whole_menu;
         } else {
-            throw new Exception('Menu Point [' .
-                $menu_name . '] not found.');
+            throw new Exception('Menu Point type [' .
+                $type_of_menu . '] not found.');
         }
 
         /*
