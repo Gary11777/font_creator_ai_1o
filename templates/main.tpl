@@ -12,11 +12,9 @@
     <header>
         <div class="container">
             <div class="row">
-                <a href="{FILE_ID}" class="logo"><img src="images/logo.png" alt="Logo"></a>
+                <a href="{FILE_ID}" class="logo"><img src="images/logo.svg" alt="Logo"></a>
             </div>
-            <div class="row">
-                <h2>Font Creator v.1o (Claude Sonnet 4.5 Thinking)</h2>
-            </div>
+            
             <div class="row">
                 <nav class="main_menu_nav">
                     <ul>
@@ -174,7 +172,15 @@
                 <div class="col-40"></div>
                 <div class="col-40"></div>
             </div>
+        </div>
     </footer>
     <!-- footer --- -->
+    
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <span class="theme-icon">🌙</span>
+    </button>
+    
+    <script type="text/javascript" src="js/theme.js"></script>
 </body>
 </html>
