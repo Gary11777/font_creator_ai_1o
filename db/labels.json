@@ -1,0 +1,21 @@
+{
+    "app_title": "Font Creator AI",
+    "welcome": "Welcome to Font Creator",
+    "instructions": "Click on cells to create your 8x8 pixel font character",
+    "save": "Save",
+    "reset": "Reset",
+    "clear": "Clear",
+    "export": "Export",
+    "load": "Load",
+    "matrix_title": "8x8 Matrix Editor",
+    "result_title": "Binary Output",
+    "error_title": "Error",
+    "success_title": "Success",
+    "file_saved": "File saved successfully",
+    "file_error": "Error saving file",
+    "invalid_data": "Invalid matrix data",
+    "home": "Home",
+    "about": "About",
+    "help": "Help",
+    "settings": "Settings"
+}
