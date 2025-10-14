@@ -1,0 +1,46 @@
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define gradients -->
+  <defs>
+    <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- 8x8 Pixel Grid Icon (Left side) -->
+  <g transform="translate(5, 5)">
+    <!-- Outer frame -->
+    <rect x="0" y="0" width="50" height="50" rx="8" fill="url(#primaryGradient)" opacity="0.15"/>
+    
+    <!-- Stylized "F" in pixel grid -->
+    <!-- Top horizontal bar -->
+    <rect x="8" y="8" width="6" height="6" rx="1" fill="url(#primaryGradient)"/>
+    <rect x="15" y="8" width="6" height="6" rx="1" fill="url(#primaryGradient)"/>
+    <rect x="22" y="8" width="6" height="6" rx="1" fill="url(#primaryGradient)"/>
+    <rect x="29" y="8" width="6" height="6" rx="1" fill="url(#primaryGradient)"/>
+    
+    <!-- Vertical bar -->
+    <rect x="8" y="15" width="6" height="6" rx="1" fill="url(#primaryGradient)"/>
+    <rect x="8" y="22" width="6" height="6" rx="1" fill="url(#accentGradient)"/>
+    <rect x="8" y="29" width="6" height="6" rx="1" fill="url(#accentGradient)"/>
+    <rect x="8" y="36" width="6" height="6" rx="1" fill="url(#accentGradient)"/>
+    
+    <!-- Middle horizontal bar -->
+    <rect x="15" y="22" width="6" height="6" rx="1" fill="url(#accentGradient)"/>
+    <rect x="22" y="22" width="6" height="6" rx="1" fill="url(#accentGradient)"/>
+  </g>
+  
+  <!-- Text: "Font Creator" -->
+  <text x="65" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="url(#primaryGradient)">
+    Font Creator
+  </text>
+  
+  <!-- Text: "1o" with special styling -->
+  <text x="65" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#64748b">
+    <tspan fill="url(#accentGradient)" font-weight="700">1o</tspan> • Pixel Perfect
+  </text>
+</svg>
