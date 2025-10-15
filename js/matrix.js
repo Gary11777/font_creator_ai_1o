@@ -5,27 +5,34 @@
 
 class MatrixEditor {
     constructor() {
-        this.matrix = Array(8).fill(null).map(() => Array(8).fill(0));
+        this.rows = 8;
+        this.cols = 8;
+        this.matrix = Array(this.rows).fill(null).map(() => Array(this.cols).fill(0));
         this.matrixTable = null;
         this.resultDiv = null;
+        this.matrixTitle = null;
+        this.dimensionButtons = [];
     }
 
     /**
      * Initialize the matrix editor
      */
     init() {
-        this.matrixTable = document.querySelector('.matrix8');
+        this.matrixTable = document.getElementById('matrix-table');
         this.resultDiv = document.getElementById('result_code');
+        this.matrixTitle = document.getElementById('matrix-title');
         this.generateBtn = document.getElementById('generate-file-btn');
         this.resetBtn = document.getElementById('reset-btn');
+        this.dimensionButtons = document.querySelectorAll('#left_menu .left-menu');
         
         if (!this.matrixTable) {
             console.error('Matrix table not found');
             return;
         }
 
-        this.attachEventListeners();
+        this.attachDimensionButtonListeners();
         this.attachButtonListeners();
+        this.generateMatrixTable();
         this.displayMatrix();
     }
 
@@ -42,6 +49,68 @@ class MatrixEditor {
                 });
             });
         });
+    }
+
+    /**
+     * Attach event listeners to dimension buttons
+     */
+    attachDimensionButtonListeners() {
+        this.dimensionButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const rows = parseInt(button.getAttribute('data-rows'));
+                const cols = parseInt(button.getAttribute('data-cols'));
+                this.switchDimension(rows, cols);
+                
+                // Update active state
+                this.dimensionButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+            });
+        });
+    }
+
+    /**
+     * Switch to a different matrix dimension
+     */
+    switchDimension(rows, cols) {
+        this.rows = rows;
+        this.cols = cols;
+        this.matrix = Array(this.rows).fill(null).map(() => Array(this.cols).fill(0));
+        this.updateTitle();
+        this.generateMatrixTable();
+        this.displayMatrix();
+    }
+
+    /**
+     * Update the matrix title
+     */
+    updateTitle() {
+        if (this.matrixTitle) {
+            this.matrixTitle.textContent = `Character Editor: ${this.rows}×${this.cols} Pixels`;
+        }
+    }
+
+    /**
+     * Generate the matrix table dynamically
+     */
+    generateMatrixTable() {
+        // Clear existing table
+        this.matrixTable.innerHTML = '';
+        
+        // Set fixed cell size to 28px for all matrices
+        this.matrixTable.style.setProperty('--cell-size', '28px');
+        
+        // Generate rows and cells
+        for (let i = 0; i < this.rows; i++) {
+            const row = document.createElement('tr');
+            for (let j = 0; j < this.cols; j++) {
+                const cell = document.createElement('td');
+                cell.addEventListener('click', () => {
+                    this.toggleCell(i, j, cell);
+                });
+                row.appendChild(cell);
+            }
+            this.matrixTable.appendChild(row);
+        }
     }
 
     /**
@@ -100,6 +169,9 @@ class MatrixEditor {
         try {
             this.showStatus('Generating file...', 'info');
             
+            // Generate dimension-specific filename
+            const filename = `output_${this.rows}x${this.cols}.txt`;
+            
             const response = await fetch('api.php', {
                 method: 'POST',
                 headers: {
@@ -107,7 +179,10 @@ class MatrixEditor {
                 },
                 body: JSON.stringify({
                     action: 'save_matrix',
-                    matrix: this.matrix
+                    matrix: this.matrix,
+                    rows: this.rows,
+                    cols: this.cols,
+                    filename: filename
                 })
             });
 
@@ -115,7 +190,7 @@ class MatrixEditor {
             
             if (result.success) {
                 console.log('Matrix saved successfully to:', result.data.filepath);
-                this.showStatus('File generated successfully!', 'success');
+                this.showStatus(`File generated: ${result.data.filename}`, 'success');
             } else {
                 console.error('Error saving matrix:', result.message);
                 this.showStatus('Error: ' + result.message, 'error');
@@ -156,7 +231,7 @@ class MatrixEditor {
      * Reset the entire matrix
      */
     reset() {
-        this.matrix = Array(8).fill(null).map(() => Array(8).fill(0));
+        this.matrix = Array(this.rows).fill(null).map(() => Array(this.cols).fill(0));
         
         // Remove active class from all cells
         const cells = this.matrixTable.querySelectorAll('td');

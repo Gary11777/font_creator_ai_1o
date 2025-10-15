@@ -40,120 +40,30 @@
         <div class="container">
             <div class="row">
                 <div class="col-20">
-                    <div id="left_menu">
-                        <button class="left-menu">1</button>
-                        <button class="left-menu">2</button>
-                        <button class="left-menu">3</button>
-
-                        <button class="left-menu">4</button>
-                        <button class="left-menu">5</button>
-                        <button class="left-menu">6</button>
-
-                        <button class="left-menu">7</button>
-                        <button class="left-menu">8</button>
-                        <button class="left-menu">9</button>
-
-                        <button class="left-menu">10</button>
-                        <button class="left-menu">11</button>
-                        <button class="left-menu">12</button>
-
-                        <button class="left-menu">13</button>
-                        <button class="left-menu">14</button>
-                        <button class="left-menu">15</button>
+                    <p class="name_of_block">Matrix Dimensions</p>
+                    <div id="left_menu">  
+                        <button class="left-menu active" data-rows="8" data-cols="8">8x8</button>
+                        <button class="left-menu" data-rows="16" data-cols="12">16x12</button>
+                        <button class="left-menu" data-rows="12" data-cols="16">12x16</button>
+                        <button class="left-menu" data-rows="16" data-cols="16">16x16</button>
                     </div>
                 </div>
-                <div class="col-40">
+                <div class="col-50">
+                    <p class="name_of_block" id="matrix-title">Character Editor: 8×8 Pixels</p>
                     <div class="editor-card">
-                        <p class="name_of_block">Character Editor: 8×8 Pixels</p>
-                        <table class="matrix8">
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                        </table>
+                        
+                        <div id="matrix-container">
+                            <table class="matrix8" id="matrix-table">
+                            </table>
+                        </div>
                         <div class="button-container">
                             <button id="generate-file-btn" class="btn-generate">Generate File</button>
                             <button id="reset-btn" class="btn-reset">Reset</button>
                         </div>
                     </div>
                 </div>
-                <div class="col-40">
+                <div class="col-30">
+                    <p class="name_of_block">Binary Output</p>
                     <div id="result_code">
 
                     </div>

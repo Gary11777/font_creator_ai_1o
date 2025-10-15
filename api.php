@@ -78,9 +78,13 @@ try {
             }
 
             $matrixData = $requestData['matrix'];
+            
+            // Get dimensions (default to 8x8 for backward compatibility)
+            $rows = isset($requestData['rows']) ? (int)$requestData['rows'] : 8;
+            $cols = isset($requestData['cols']) ? (int)$requestData['cols'] : 8;
 
-            // Create Matrix object
-            $matrix = new Matrix($matrixData);
+            // Create Matrix object with dimensions
+            $matrix = new Matrix($matrixData, $rows, $cols);
 
             // Create FileWriter object
             $fileWriter = new FileWriter('output');

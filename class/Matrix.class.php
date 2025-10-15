@@ -4,20 +4,25 @@ declare(strict_types=1);
 
 /**
  * Matrix Class
- * Handles 8x8 matrix data validation and manipulation
+ * Handles matrix data validation and manipulation with variable dimensions
  */
 class Matrix
 {
     private array $data;
-    private int $rows = 8;
-    private int $cols = 8;
+    private int $rows;
+    private int $cols;
 
     /**
      * Constructor
-     * @param array $data The 8x8 matrix data
+     * @param array $data The matrix data
+     * @param int $rows Number of rows (default: 8)
+     * @param int $cols Number of columns (default: 8)
      */
-    public function __construct(array $data = [])
+    public function __construct(array $data = [], int $rows = 8, int $cols = 8)
     {
+        $this->rows = $rows;
+        $this->cols = $cols;
+        
         if (empty($data)) {
             $this->data = $this->createEmptyMatrix();
         } else {
@@ -26,7 +31,7 @@ class Matrix
     }
 
     /**
-     * Create an empty 8x8 matrix filled with zeros
+     * Create an empty matrix filled with zeros
      * @return array
      */
     private function createEmptyMatrix(): array
@@ -43,7 +48,7 @@ class Matrix
     {
         if (!$this->validate($data)) {
             throw new InvalidArgumentException(
-                'Invalid matrix data. Must be 8x8 array with 0 or 1 values.'
+                "Invalid matrix data. Must be {$this->rows}x{$this->cols} array with 0 or 1 values."
             );
         }
         $this->data = $data;
@@ -56,14 +61,14 @@ class Matrix
      */
     public function validate(array $data): bool
     {
-        // Check if array has 8 rows
+        // Check if array has correct number of rows
         if (count($data) !== $this->rows) {
             return false;
         }
 
         // Check each row
         foreach ($data as $row) {
-            // Check if row is an array with 8 columns
+            // Check if row is an array with correct number of columns
             if (!is_array($row) || count($row) !== $this->cols) {
                 return false;
             }
@@ -155,7 +160,7 @@ class Matrix
 
     /**
      * Get matrix dimensions
-     * @return array ['rows' => 8, 'cols' => 8]
+     * @return array ['rows' => int, 'cols' => int]
      */
     public function getDimensions(): array
     {
