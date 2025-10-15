@@ -203,6 +203,13 @@ a.logo {
     box-sizing: border-box;
 }
 
+.col-30 {
+    width: 30%;
+    float: left;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
 .col-33 {
     width: 33.333%;
     float: left;
@@ -219,6 +226,13 @@ a.logo {
 
 .col-40 {
     width: 40%;
+    float: left;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.col-50 {
+    width: 50%;
     float: left;
     padding: 15px;
     box-sizing: border-box;
@@ -257,7 +271,24 @@ a.logo {
     box-shadow: var(--shadow-md);
 }
 
+.left-menu.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-md);
+}
+
+#matrix-container {
+    overflow-x: auto;
+    overflow-y: auto;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .matrix8 {
+    --cell-size: 28px;
     border-spacing: 2px;
     background-color: transparent;
     margin: 20px auto;
@@ -269,13 +300,18 @@ a.logo {
 }
 
 .matrix8 td {
-    width: 28px;
-    height: 28px;
+    width: var(--cell-size);
+    height: var(--cell-size);
+    min-width: var(--cell-size);
+    min-height: var(--cell-size);
+    max-width: var(--cell-size);
+    max-height: var(--cell-size);
     border: none;
     background-color: var(--matrix-cell-bg);
     transition: all 0.2s ease;
     border-radius: 4px;
     cursor: pointer;
+    box-sizing: border-box;
 }
 
 .matrix8 td:hover {
@@ -488,14 +524,9 @@ a.logo:hover img {
 
 /* Responsive improvements */
 @media (max-width: 768px) {
-    .col-20, .col-40 {
+    .col-20, .col-30, .col-40, .col-50 {
         width: 100%;
         float: none;
-    }
-    
-    .matrix8 td {
-        width: 24px;
-        height: 24px;
     }
     
     .btn-generate,
